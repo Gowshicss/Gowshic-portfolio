@@ -29,6 +29,6 @@ export const personalData = {
   },
 
   // Profile image
-  profileImage: "/images/profile/gowshic.jpg",
+  profileImage: "/images/profile/gowshic-blue-suit.webp",
   profileAlt: "Gowshic S. S. - Aspiring AI Engineer & IT Undergraduate at Dr. MCET",
 };

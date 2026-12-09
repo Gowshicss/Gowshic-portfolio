@@ -63,5 +63,13 @@ export const skillsData = {
         { name: "Postman", status: "Familiar", note: "API testing and endpoint inspection" },
       ],
     },
+    {
+      name: "Currently Learning",
+      description: "Skills I am actively developing through study and practice.",
+      skills: [
+        { name: "Social Media Management", status: "Currently Learning", note: "Content planning and performance tracking" },
+        { name: "AI Voice Agent Development", status: "Currently Learning", note: "Speech-to-text, tool calling, and spoken responses" },
+      ],
+    },
   ],
 };
