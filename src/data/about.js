@@ -5,7 +5,7 @@
 export const aboutData = {
   sectionTitle: "About Me",
   sectionSubtitle: "01 // WHO I AM & HOW I THINK",
-  profileImage: "/images/profile/aboutme.jpeg",
+  profileImage: "/images/profile/gowshic-blue-suit.webp",
   profileAlt: "Portrait of Gowshic S. S. - About Me",
   leadParagraph:
     "I am an Information Technology undergraduate at Dr. Mahalingam College of Engineering and Technology, driven by an ambition to build a rigorous career in Artificial Intelligence Engineering.",
