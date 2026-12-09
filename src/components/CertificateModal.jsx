@@ -1,127 +1,100 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import './CertificateViewer.css';
 
 export default function CertificateModal({ certificate, onClose }) {
+  const dialogRef = useRef(null);
+  const closeRef = useRef(null);
+  const [zoomed, setZoomed] = useState(false);
+  const [imageFailed, setImageFailed] = useState(false);
+
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
+    const dialog = dialogRef.current;
+    const opener = document.activeElement;
+    if (!dialog) return undefined;
+    dialog.showModal();
+    closeRef.current?.focus();
+    return () => {
+      if (dialog.open) dialog.close();
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus();
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
-
-  if (!certificate) return null;
-
-  const handleImageError = (e) => {
-    e.currentTarget.src = '/images/fallback-placeholder.svg';
-  };
+  }, []);
 
   return (
-    <div
-      className="modal-backdrop"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={dialogRef}
+      className="certificate-viewer"
       aria-labelledby="modal-cert-title"
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) {
+          const bounds = event.currentTarget.getBoundingClientRect();
+          if (event.clientX < bounds.left || event.clientX > bounds.right ||
+              event.clientY < bounds.top || event.clientY > bounds.bottom) onClose();
+        }
+      }}
     >
-      <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-header">
-          <div>
-            <div className="section-eyebrow" style={{ marginBottom: '4px' }}>
-              // VERIFIED CREDENTIAL
-            </div>
-            <h3 id="modal-cert-title" style={{ fontSize: '1.45rem', color: 'var(--text-primary)' }}>
-              {certificate.title}
-            </h3>
-            <p style={{ fontSize: '0.9rem', color: 'var(--gold-accent)', fontWeight: 600 }}>
-              {certificate.issuer} · {certificate.distinction}
-            </p>
-          </div>
-          <button
-            className="modal-close-btn"
-            onClick={onClose}
-            aria-label="Close certificate dialog"
-          >
-            ✕
-          </button>
+      <header className="certificate-viewer-header">
+        <div>
+          <h3 id="modal-cert-title">{certificate.title}</h3>
+          <p>{[certificate.issuer, certificate.distinction].filter(Boolean).join(' · ')}</p>
         </div>
+        <button ref={closeRef} type="button" className="modal-close-btn" onClick={onClose} aria-label="Close certificate preview">
+          ×
+        </button>
+      </header>
 
-        <div className="modal-body">
-          {/* Certificate Image Frame */}
-          <div
-            style={{
-              background: '#0A0A0A',
-              padding: '16px',
-              borderRadius: 'var(--border-radius-sm)',
-              border: '1px solid var(--border-color)',
-              display: 'flex',
-              justifyContent: 'center',
-            }}
-          >
-            <img
-              src={certificate.image}
-              alt={certificate.imageAlt}
-              style={{ maxHeight: '60vh', width: 'auto', maxWidth: '100%', objectFit: 'contain' }}
-              onError={handleImageError}
-            />
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px' }}>
-            <div style={{ background: 'var(--bg-secondary)', padding: '12px 16px', borderRadius: 'var(--border-radius-sm)', border: '1px solid var(--border-color)' }}>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block', textTransform: 'uppercase' }}>
-                Term / Date
-              </span>
-              <strong style={{ fontSize: '0.95rem', color: 'var(--text-primary)' }}>{certificate.completionDate}</strong>
-            </div>
-
-            <div style={{ background: 'var(--bg-secondary)', padding: '12px 16px', borderRadius: 'var(--border-radius-sm)', border: '1px solid var(--border-color)' }}>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block', textTransform: 'uppercase' }}>
-                Recognition / Score
-              </span>
-              <strong style={{ fontSize: '0.95rem', color: 'var(--gold-accent)' }}>{certificate.score}</strong>
-            </div>
-
-            <div style={{ background: 'var(--bg-secondary)', padding: '12px 16px', borderRadius: 'var(--border-radius-sm)', border: '1px solid var(--border-color)' }}>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block', textTransform: 'uppercase' }}>
-                Status
-              </span>
-              <strong style={{ fontSize: '0.95rem', color: 'var(--gold-accent)' }}>{certificate.status}</strong>
-            </div>
-          </div>
-
-          <div>
-            <div className="modal-section-title">Credential Scope &amp; Details</div>
-            <p className="modal-section-content">{certificate.description}</p>
-          </div>
-
-          <div>
-            <div className="modal-section-title">Skills &amp; Competencies</div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-              {certificate.skillsHighlighted.map((skill) => (
-                <span key={skill} className="tech-tag">
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', gap: '14px', paddingTop: '16px', borderTop: '1px solid var(--border-color)' }}>
-            {certificate.credentialUrl && (
-              <a
-                href={certificate.credentialUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary"
-              >
-                Verify on NPTEL <span>↗</span>
+      <div className="certificate-viewer-body">
+        {certificate.image && !imageFailed ? (
+          <>
+            <div className="certificate-viewer-actions">
+              <button type="button" className="btn-secondary" onClick={() => setZoomed((value) => !value)}>
+                {zoomed ? 'Fit image' : 'Zoom in'}
+              </button>
+              <a href={certificate.image} target="_blank" rel="noopener noreferrer" className="btn-secondary">
+                Open original <span aria-hidden="true">↗</span>
               </a>
-            )}
+            </div>
+            <div
+              className={`certificate-viewer-image${zoomed ? ' is-zoomed' : ''}`}
+              tabIndex={zoomed ? 0 : undefined}
+              role={zoomed ? 'region' : undefined}
+              aria-label={zoomed ? 'Zoomed certificate image. Scroll to inspect.' : undefined}
+            >
+              <img
+                src={certificate.image}
+                alt={certificate.imageAlt || certificate.title}
+                onError={() => setImageFailed(true)}
+              />
+            </div>
+          </>
+        ) : (
+          <p role="status">The certificate image couldn’t be loaded. Its details are available below.</p>
+        )}
 
-            <button onClick={onClose} className="btn-secondary">
-              Close Preview
-            </button>
+        <dl className="certificate-viewer-details">
+          {[
+            ['Date', certificate.completionDate || certificate.date],
+            ['Recognition / score', certificate.score],
+            ['Status', certificate.status],
+          ].filter(([, value]) => value).map(([label, value]) => (
+            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+          ))}
+        </dl>
+        {certificate.description && <p className="modal-section-content">{certificate.description}</p>}
+        {certificate.skillsHighlighted?.length > 0 && (
+          <div className="certificate-viewer-tags" aria-label="Skills">
+            {certificate.skillsHighlighted.map((skill) => <span key={skill} className="tech-tag">{skill}</span>)}
           </div>
-        </div>
+        )}
+        {certificate.credentialUrl && (
+          <a href={certificate.credentialUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary">
+            Verify credential <span aria-hidden="true">↗</span>
+          </a>
+        )}
       </div>
-    </div>
+    </dialog>
   );
 }

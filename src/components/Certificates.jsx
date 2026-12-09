@@ -7,7 +7,6 @@ export default function Certificates() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [activeModalCert, setActiveModalCert] = useState(null);
-
   const categories = certificatesData.categories || [
     'All',
     'Leadership & Honors',
@@ -16,7 +15,6 @@ export default function Certificates() {
     'Professional Certifications',
     'Technical Symposia',
   ];
-
   const handleImageError = (e) => {
     const target = e.currentTarget;
     if (target.dataset.hasFailed) return;
@@ -24,16 +22,14 @@ export default function Certificates() {
     console.error(`[Certificate Image Error] Failed to load image at: ${target.src}`);
     target.src = '/images/fallback-placeholder.svg';
   };
-
-  // Sort certificates deterministically from earliest date to latest date
+  // Show recent dated certificates first; undated entries follow.
   const sortedCertificates = [...certificatesData.certificates].sort((a, b) => {
-    const dateA = a.sortDate || '9999-99-99';
-    const dateB = b.sortDate || '9999-99-99';
-    return dateA.localeCompare(dateB);
+    const dateA = a.sortDate || '';
+    const dateB = b.sortDate || '';
+    return dateB.localeCompare(dateA);
   });
-
   // Filter based on search term and category
-  const query = searchTerm.toLowerCase();
+  const query = searchTerm.trim().toLowerCase();
   const filteredCertificates = sortedCertificates.filter((cert) => {
     const matchesSearch =
       cert.title.toLowerCase().includes(query) ||
@@ -41,13 +37,11 @@ export default function Certificates() {
       cert.description.toLowerCase().includes(query) ||
       (cert.subtitle && cert.subtitle.toLowerCase().includes(query)) ||
       (cert.distinction && cert.distinction.toLowerCase().includes(query));
-
     const matchesCategory =
       selectedCategory === 'All' || cert.category === selectedCategory;
 
     return matchesSearch && matchesCategory;
   });
-
   return (
     <section className="portfolio-section" id="education">
       <div className="container">
@@ -60,7 +54,6 @@ export default function Certificates() {
           <h2 className="section-title">{certificatesData.sectionTitle}</h2>
           <p className="section-intro">{certificatesData.intro}</p>
         </div>
-
         {/* =========================================================================
             PART A: EDUCATION (Clean Rectangular Spotlight Card)
             ========================================================================= */}
@@ -75,7 +68,6 @@ export default function Certificates() {
                 {educationData.institution} · {educationData.location}
               </div>
               <p className="edu-note">{educationData.institutionNote}</p>
-
               <div
                 className="edu-focus-area-title"
                 style={{
@@ -96,7 +88,6 @@ export default function Certificates() {
                 ))}
               </div>
             </div>
-
             <div className="edu-cgpa-box">
               <div className="edu-cgpa-label">Graduation Timeline</div>
               <div className="edu-cgpa-val">{educationData.duration}</div>
@@ -106,7 +97,6 @@ export default function Certificates() {
             </div>
           </div>
         </div>
-
         {/* =========================================================================
             PART B: VERIFIED CERTIFICATES & CREDENTIALS
             ========================================================================= */}
@@ -120,10 +110,9 @@ export default function Certificates() {
               Verified Credentials &amp; Certifications
             </h3>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.925rem' }}>
-              Chronological collection of verified academic credentials, conference presentations, hackathon awards, and technical symposium honors.
+              Browse by category or search by title and issuer. Open a certificate to read the original image.
             </p>
           </div>
-
           {/* Search Input & Category Filter Pills */}
           <div className="cert-controls">
             <input
@@ -134,23 +123,20 @@ export default function Certificates() {
               onChange={(e) => setSearchTerm(e.target.value)}
               aria-label="Search certificates"
             />
-
-            <div className="cert-filter-pills" role="tablist">
+            <div className="cert-filter-pills" role="group" aria-label="Filter by certificate category">
               {categories.map((cat) => (
                 <button
                   key={cat}
                   type="button"
                   className={`cert-pill-btn ${selectedCategory === cat ? 'active' : ''}`}
                   onClick={() => setSelectedCategory(cat)}
-                  role="tab"
-                  aria-selected={selectedCategory === cat}
+                  aria-pressed={selectedCategory === cat}
                 >
                   {cat}
                 </button>
               ))}
             </div>
           </div>
-
           {/* Single Main Certificate Collection Grid (Chronologically Ordered, Exactly Once) */}
           <div style={{ marginTop: '20px' }}>
             <div
@@ -163,23 +149,18 @@ export default function Certificates() {
               }}
             >
               <h4 style={{ fontSize: '1.15rem', color: 'var(--text-primary)', margin: 0, fontWeight: 700 }}>
-                Certificates ({filteredCertificates.length})
+                <span role="status">Certificates ({filteredCertificates.length})</span>
               </h4>
               <span style={{ fontSize: '0.825rem', color: 'var(--text-muted)' }}>
-                Earliest to Latest Date · Full Resolution Inspection
+                Newest first
               </span>
             </div>
-
             {filteredCertificates.length > 0 ? (
               <div className="certificates-three-grid">
                 {filteredCertificates.map((cert) => (
                   <article key={cert.id} className="certificate-chronological-card">
                     {/* Clean Certificate Thumbnail (No Overlay Text or Button On Top) */}
-                    <div
-                      className="cert-chrono-img-wrap"
-                      onClick={() => setActiveModalCert(cert)}
-                      title={`Click to inspect ${cert.title}`}
-                    >
+                    <div className="cert-chrono-img-wrap">
                       <img
                         src={cert.image}
                         alt={cert.imageAlt}
@@ -187,32 +168,24 @@ export default function Certificates() {
                         onError={handleImageError}
                       />
                     </div>
-
                     <div className="cert-chrono-body">
                       {/* Category Badge & Date Badge */}
                       <div className="cert-chrono-header">
                         <span className="gallery-tag">{cert.badge || cert.category}</span>
                         <span className="cert-chrono-date">{cert.date || cert.completionDate}</span>
                       </div>
-
                       {/* Accurate Title & Issuer */}
                       <h4 className="cert-chrono-title">{cert.title}</h4>
                       <div className="cert-chrono-issuer">
                         {cert.issuer}
                         {cert.department ? ` · ${cert.department}` : ''}
                       </div>
-
                       {/* Distinction Badge */}
                       {cert.distinction && (
                         <div className="cert-chrono-distinction">
                           {cert.distinction}
                         </div>
                       )}
-
-                      {/* Concise 1-Line Description */}
-                      <p className="cert-chrono-desc">
-                        {cert.description}
-                      </p>
 
                       {/* Clean "Inspect Certificate" Action Button Below Details */}
                       <div className="cert-chrono-actions">
@@ -226,8 +199,9 @@ export default function Certificates() {
                             justifyContent: 'center',
                           }}
                           onClick={() => setActiveModalCert(cert)}
+                          aria-label={`View certificate: ${cert.title}`}
                         >
-                          Inspect Certificate ↗
+                          View certificate
                         </button>
                       </div>
                     </div>
@@ -245,7 +219,7 @@ export default function Certificates() {
                 }}
               >
                 <p style={{ color: 'var(--text-secondary)', marginBottom: '12px' }}>
-                  No verified certificates match your search query: <strong>"{searchTerm}"</strong>
+                  No certificates match your search or category.
                 </p>
                 <button
                   type="button"
@@ -263,10 +237,10 @@ export default function Certificates() {
           </div>
         </div>
       </div>
-
       {/* Full-Resolution Modal with Keyboard & Backdrop Dismiss */}
       {activeModalCert && (
         <CertificateModal
+          key={activeModalCert.id}
           certificate={activeModalCert}
           onClose={() => setActiveModalCert(null)}
         />
