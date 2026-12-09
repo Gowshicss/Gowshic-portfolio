@@ -45,3 +45,26 @@
   .contact-direct-actions { width: 100%; }
   .contact-direct-actions a { flex: 1 0 auto; justify-content: center; }
 }
+
+.project-showcase-group + .project-showcase-group { margin-top: clamp(28px, 5vw, 60px); }
+.project-showcase-group-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  margin: 0 0 16px;
+}
+.project-ai-stack { display: grid; gap: 20px; }
+.project-ai-feature { border-color: color-mix(in srgb, var(--gold-accent) 55%, var(--border-color)); }
+.project-link-list { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (min-width: 1025px) {
+  .project-card.project-ai-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
+    align-items: stretch;
+  }
+  .project-ai-feature .project-showcase-cover {
+    min-height: 100%;
+    border-bottom: 0;
+    border-right: 1px solid var(--border-color);
+  }
+  .project-ai-feature .project-card-body { justify-content: center; }
+}

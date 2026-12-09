@@ -12,6 +12,7 @@ export const projectsData = {
   projects: [
     {
       id: "docuchat-ai",
+      section: "ai-apps",
       title: "DocuChat AI",
       tagline: "Ask a PDF a question and inspect the source passages",
       category: "Generative AI · Document Q&A",
@@ -23,6 +24,7 @@ export const projectsData = {
       imageAlt: "Illustration of documents and connected source passages",
       imageCredit: "AI-generated illustration",
       demoVideoUrl: "https://lnkd.in/p/g7QFirh6",
+      liveDemoUrl: null,
       isFeatured: true,
       status: "Local prototype",
     },
