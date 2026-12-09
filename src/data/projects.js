@@ -7,9 +7,25 @@ export const projectsData = {
   sectionTitle: "Featured Projects",
   sectionSubtitle: "04 // APPLIED ENGINEERING & AI PLATFORMS",
   intro:
-    "Engineering software platforms and industrial AI intelligence to solve real-world problems.",
+    "Projects in AI and full-stack development, with a note on what I did and what each prototype shows.",
 
   projects: [
+    {
+      id: "docuchat-ai",
+      title: "DocuChat AI",
+      tagline: "Ask a PDF a question and inspect the source passages",
+      category: "Generative AI · Document Q&A",
+      awardBadge: "Local prototype",
+      problem: "The app splits a PDF into searchable passages, retrieves the sections relevant to a question, and shows source references with the answer.",
+      contributionSummary: "I demonstrated the local PDF-to-answer workflow and explained how the retrieval and answer stages fit together.",
+      techStack: ["React", "FastAPI", "Hugging Face Embeddings", "Chroma Cloud"],
+      image: "/images/projects/docuchat-cover.webp",
+      imageAlt: "Illustration of documents and connected source passages",
+      imageCredit: "AI-generated illustration",
+      demoVideoUrl: "https://lnkd.in/p/g7QFirh6",
+      isFeatured: true,
+      status: "Local prototype",
+    },
     {
       id: "technova",
       title: "TechNova",
@@ -29,8 +45,10 @@ export const projectsData = {
         "Designing an intuitive dashboard layout that summarizes multifaceted student profiles without overwhelming users with excessive visual clutter.",
       learnings:
         "Mastered component reusability in React, state management across multi-step student data forms, and RESTful API integration using FastAPI.",
-      image: "/images/projects/technova/technova-1.svg",
-      imageAlt: "TechNova - Placement Intelligence Main Interface",
+      contributionSummary: "I led frontend work on the career dashboard and structured how student records and readiness are presented.",
+      image: "/images/projects/technova-cover.webp",
+      imageAlt: "Illustration of student career and placement planning",
+      imageCredit: "AI-generated illustration",
       screenshots: [
         {
           src: "/images/projects/technova/technova-1.svg",
@@ -65,8 +83,10 @@ export const projectsData = {
         "Simulating realistic machine sensor timeseries data and keeping UI updates responsive under rapid telemetry stream events.",
       learnings:
         "Understood real-world industrial constraints, sensor drift patterns, and how software interfaces bridge complex machine telemetry to frontline operators.",
-      image: "/images/projects/factorymind-ai/factorymind-1.svg",
-      imageAlt: "FactoryMind AI - Industrial Operations Interface",
+      contributionSummary: "I collaborated on the telemetry pipeline design and developed dashboard views for sensor readings and alerts.",
+      image: "/images/projects/factorymind-cover.webp",
+      imageAlt: "Illustration of industrial machinery and sensor telemetry",
+      imageCredit: "AI-generated illustration",
       screenshots: [
         {
           src: "/images/projects/factorymind-ai/factorymind-1.svg",
@@ -101,8 +121,9 @@ export const projectsData = {
         "Handling edge cases where high study hours yield diminishing returns that a strictly linear assumption cannot capture.",
       learnings:
         "Gained deep appreciation for why linear regression is a foundational model, how to evaluate model assumptions, and the crucial distinction between correlation and causation.",
-      image: "/images/projects/marks-predictor.svg",
-      imageAlt: "Student Marks Predictor - Linear Regression Analysis",
+      contributionSummary: "I cleaned the data, fitted a linear regression model, plotted predictions, and checked MSE and R².",
+      image: "/images/projects/covers/marks-predictor-ai.svg",
+      imageAlt: "Illustration of a scatter plot with a fitted line",
       screenshots: [
         {
           src: "/images/projects/marks-predictor.svg",

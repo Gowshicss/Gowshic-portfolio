@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 600" role="img" aria-labelledby="cover-title">
+<title id="cover-title">Linear regression, project illustration</title>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#10131d"/><stop offset="1" stop-color="#090a0d"/></linearGradient><linearGradient id="ink" x2="1" y2="1"><stop stop-color="#f5acff"/><stop offset="1" stop-color="#9b84ff"/></linearGradient><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" stroke="#f5acff" opacity=".14" fill="none"/></pattern><radialGradient id="halo"><stop stop-color="#9b84ff" stop-opacity=".27"/><stop offset="1" stop-color="#9b84ff" stop-opacity="0"/></radialGradient></defs>
+<rect width="1080" height="600" fill="url(#bg)"/><rect width="1080" height="600" fill="url(#grid)"/><ellipse cx="565" cy="254" rx="480" ry="278" fill="url(#halo)"/>
+<path d="M65 104V65h39m872 0h39v39M65 478v39h39m872 0h39v-39" stroke="#f5acff" stroke-opacity=".5" stroke-width="2" fill="none"/>
+<path d="M326 161v208h462 M357 341 753 184 M384 329h1m43-48h1m48 25h1m42-52h1m43 1h1m56-44h1m45 9h1m39-32h1" stroke="url(#ink)" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="540" y="436" font-family="system-ui,sans-serif" text-anchor="middle" fill="#fff" font-size="46" font-weight="700">Linear regression</text>
+<text x="540" y="482" font-family="system-ui,sans-serif" text-anchor="middle" fill="#f5acff" font-size="24">Study hours · predicted scores</text>
+</svg>

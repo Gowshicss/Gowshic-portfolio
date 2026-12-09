@@ -2,7 +2,11 @@ import { projectsData } from '../data/projects';
 
 export default function Projects() {
   const handleImageError = (e) => {
-    e.currentTarget.src = '/images/fallback-placeholder.svg';
+    const image = e.currentTarget;
+    if (!image.dataset.fallback) {
+      image.dataset.fallback = 'true';
+      image.src = '/images/fallback-placeholder.svg';
+    }
   };
 
   return (
@@ -20,15 +24,18 @@ export default function Projects() {
         <div className="projects-grid">
           {projectsData.projects.map((proj) => (
             <article key={proj.id} className="project-card">
-              {/* Clean project image display */}
-              <div className="project-card-image-wrap">
+              <figure className="project-card-image-wrap project-showcase-cover">
                 <img
                   src={proj.image}
                   alt={proj.imageAlt}
                   loading="lazy"
+                  width={1080}
+                  height={600}
+                  decoding="async"
                   onError={handleImageError}
                 />
-              </div>
+                <figcaption>{proj.imageCredit || 'Project illustration'}</figcaption>
+              </figure>
 
               {/* Card Body */}
               <div className="project-card-body">
@@ -40,10 +47,12 @@ export default function Projects() {
                 </div>
 
                 <h3 className="project-title">{proj.title}</h3>
-                <h4 className="project-tagline">{proj.tagline}</h4>
+                <p className="project-tagline">{proj.tagline}</p>
                 <p className="project-problem-text">{proj.problem}</p>
 
-                {/* Tech Stack Tags */}
+                {proj.contributionSummary && (
+                  <p className="project-contribution"><strong>My contribution:</strong> {proj.contributionSummary}</p>
+                )}
                 <div className="project-tech-tags">
                   {proj.techStack.map((tech) => (
                     <span key={tech} className="tech-tag">
@@ -51,6 +60,13 @@ export default function Projects() {
                     </span>
                   ))}
                 </div>
+                {proj.demoVideoUrl && (
+                  <div className="project-showcase-actions">
+                    <a href={proj.demoVideoUrl} className="btn-secondary" target="_blank" rel="noopener noreferrer">
+                      Watch local demo recording <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                )}
               </div>
             </article>
           ))}

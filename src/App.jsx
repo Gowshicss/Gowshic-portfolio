@@ -1,4 +1,5 @@
 import './App.css';
+import './components/PortfolioShowcase.css';
 import Navbar from './components/Navbar';
 import HorizonHero from './components/HorizonHero';
 import About from './components/About';
@@ -16,22 +17,21 @@ function App() {
         {/* 1. Horizon Three.js Hero */}
         <HorizonHero />
 
-        {/* 2. Editorial About Me */}
-        <About />
-
-        {/* 3. Verified Achievements & IGNITE Leadership (Image-led) */}
-        <Achievements />
-
-        {/* 4. Technical Skills */}
-        <Skills />
-
-        {/* 5. Applied Engineering Projects */}
+        {/* Featured work before background and credentials */}
         <Projects />
 
-        {/* 6. Education & Verified Credentials */}
+        <About />
+
+        {/* Achievements and IGNITE leadership */}
+        <Achievements />
+
+        {/* Technical skills */}
+        <Skills />
+
+        {/* Education and credentials */}
         <Certificates />
 
-        {/* 7. Direct Contact & Collaboration */}
+        {/* Direct contact */}
         <Contact />
       </main>
     </div>
